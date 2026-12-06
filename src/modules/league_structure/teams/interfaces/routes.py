@@ -1,7 +1,7 @@
 from flask import Blueprint, jsonify, request
 from src.app.extensions import get_db_session
-from src.modules.teams.application.list_teams import ListTeamsUseCase
-from src.modules.teams.infrastructure.postgres_team_repository import PostgresTeamRepository
+from src.modules.league_structure.teams.application.list_teams import ListTeamsUseCase
+from src.modules.league_structure.teams.infrastructure.postgres_team_repository import PostgresTeamRepository
 
 teams_bp = Blueprint("teams", __name__, url_prefix="/teams")
 

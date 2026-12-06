@@ -1,5 +1,5 @@
 from typing import Protocol
-from src.modules.teams.domain.team import Team
+from src.modules.league_structure.teams.domain.team import Team
 
 
 class TeamRepository(Protocol):

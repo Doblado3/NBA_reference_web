@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
-from src.modules.teams.infrastructure.postgres_team_model import TeamModel
-from src.modules.teams.domain.team import Team
+from src.modules.league_structure.teams.infrastructure.postgres_team_model import TeamModel
+from src.modules.league_structure.teams.domain.team import Team
 
 def to_domain(row: "TeamModel") -> Team:
     return Team(

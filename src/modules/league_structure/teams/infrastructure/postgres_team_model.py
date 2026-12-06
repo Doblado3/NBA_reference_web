@@ -5,6 +5,7 @@ from src.app.extensions import Base
 
 class TeamModel(Base):
     __tablename__ = "teams"
+    __table_args__ = {"schema" : "league_structure"}
     
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     full_name: Mapped[str] = mapped_column(String, unique=True, nullable=False)

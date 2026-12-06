@@ -1,6 +1,6 @@
 from flask import Flask, render_template
 from app.extensions import init_db
-from src.modules.teams.interfaces.routes import teams_bp
+from src.modules.league_structure.teams.interfaces.routes import teams_bp
 from app.config import Config
 
 def create_app() -> Flask:

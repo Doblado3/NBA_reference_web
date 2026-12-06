@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from src.modules.teams.domain.team_repository import TeamRepository
+from src.modules.league_structure.teams.domain.team_repository import TeamRepository
 
 @dataclass(frozen=True)
 class TeamSummary:

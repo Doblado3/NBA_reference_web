@@ -1,5 +1,5 @@
 from nba_api.stats.static import teams as static_teams_info
-from src.modules.teams.domain.team import Team
+from src.modules.league_structure.teams.domain.team import Team
 
 def fetch_static_teams() -> list[Team]:
     return [

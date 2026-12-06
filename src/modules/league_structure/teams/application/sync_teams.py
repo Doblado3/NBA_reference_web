@@ -1,6 +1,6 @@
 from collections.abc import Callable
-from src.modules.teams.domain.team import Team
-from src.modules.teams.domain.team_repository import TeamRepository
+from src.modules.league_structure.teams.domain.team import Team
+from src.modules.league_structure.teams.domain.team_repository import TeamRepository
 
 class SyncTeamsUseCase:
     def __init__(self, team_repo: TeamRepository,
