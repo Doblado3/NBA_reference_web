@@ -9,7 +9,7 @@ if str(ROOT_DIR) not in sys.path:
 from app import create_app
 from src.app import extensions
 from src.app.extensions import Base, close_db_session, get_db_session
-from src.modules.league_structure.teams.infrastructure.postgres_team_model import TeamModel
+from src.modules.league_structure.teams.infrastructure.postgres_team_model import TeamModel # Needed even unused
 from src.modules.league_structure.teams.application.sync_teams import SyncTeamsUseCase
 from src.modules.league_structure.teams.infrastructure.api_static_teams import fetch_static_teams
 from src.modules.league_structure.teams.infrastructure.postgres_team_repository import PostgresTeamRepository

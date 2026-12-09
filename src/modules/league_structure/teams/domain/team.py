@@ -22,17 +22,18 @@ class Team:
         )
         
     def __eq__(self, other_team) -> bool:
-        if isinstance(other_team, Team):
+        if not isinstance(other_team, Team):
             
-            return (
-                self.full_name == other_team.full_name
-                and self.abbreviation == other_team.abbreviation
-                and self.nickname == other_team.nickname
-                and self.city == other_team.city
-                and self.state == other_team.state
-                and self.year_founded == other_team.year_founded
-            )
-            
-        return NotImplemented
+            return NotImplemented
         
+        return (
+            self.id == other_team.id
+            and self.full_name == other_team.full_name
+            and self.abbreviation == other_team.abbreviation
+            and self.nickname == other_team.nickname
+            and self.city == other_team.city
+            and self.state == other_team.state
+            and self.year_founded == other_team.year_founded
+        )
+                    
     
