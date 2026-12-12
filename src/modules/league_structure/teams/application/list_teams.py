@@ -10,6 +10,7 @@ class TeamSummary:
     city: str
     state: str
     year_founded: int
+    arena_id: int | None = None
     
 class ListTeamsUseCase:
     def __init__(self, team_repo: TeamRepository) -> None:
@@ -26,7 +27,8 @@ class ListTeamsUseCase:
                 nickname=t.nickname,
                 city=t.city,
                 state=t.state,
-                year_founded=t.year_founded
+                year_founded=t.year_founded,
+                arena_id=t.arena_id
                 
             )
             for t in teams

@@ -222,3 +222,4 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 app/config.py
+src/modules/league_structure/teams/utils/data_dictionaries.py
