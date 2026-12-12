@@ -1,9 +1,11 @@
 from flask import Flask, render_template
 from .extensions import init_db
-from src.modules.league_structure.teams.interfaces.routes import teams_bp
 from .config import Config
 
 def create_app() -> Flask:
+    # Avoid circular import
+    from src.modules.league_structure.teams.interfaces.routes import teams_bp
+
     app = Flask(
         __name__,
         template_folder="../templates",

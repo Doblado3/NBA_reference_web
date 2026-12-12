@@ -12,7 +12,7 @@ def _build_list_teams_use_case() -> ListTeamsUseCase:
 
 @teams_bp.get("/")
 def list_teams():
-    use_case = _build_list_teams_use_case
+    use_case = _build_list_teams_use_case()
     summaries = use_case.execute()
     
     return jsonify(
