@@ -2,7 +2,6 @@ from nba_api.stats.endpoints.leaguegamefinder import PlayerOrTeamAbbreviation, L
 from nba_api.stats.endpoints import boxscoresummaryv3
 
 from pandas import DataFrame
-import time
 
 from src.modules.league_structure.arenas.domain.arena import Arena
 
@@ -10,9 +9,10 @@ ARENA_ID = "arenaId"
 ARENA_NAME = "arenaName"
 ARENA_TIMEZONE = "arenaTimezone"
 
-def obtain_games_info() -> list[DataFrame]:
+def obtain_games_info(season: str) -> list[DataFrame]:
     '''Return info about season games, allowing to do: for game in games...'''
-    finder = LeagueGameFinder(PlayerOrTeamAbbreviation.team)
+    finder = LeagueGameFinder(PlayerOrTeamAbbreviation.team, season_nullable=season,
+                              season_type_nullable="Regular Season")
     return finder.get_data_frames()
 
 def obtain_arena_nba(game_id: str, seen_arena: dict) -> dict[str, Arena] | None:
