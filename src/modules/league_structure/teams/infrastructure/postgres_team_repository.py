@@ -10,7 +10,8 @@ def to_domain(row: "TeamModel") -> Team:
         nickname=row.nickname,
         city=row.city,
         state=row.state, 
-        year_founded=row.year_founded  
+        year_founded=row.year_founded, 
+        arena_id=row.arena_id
     )
     
 class PostgresTeamRepository:
@@ -37,4 +38,5 @@ class PostgresTeamRepository:
         row.city = team.city
         row.state = team.state
         row.year_founded = team.year_founded
+        row.arena_id = team.arena_id
         self._session.commit()

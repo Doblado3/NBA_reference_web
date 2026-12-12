@@ -1,7 +1,10 @@
 from sqlalchemy import Integer, String
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy import ForeignKey
+
 from src.app.extensions import Base
 from src.app.constants import LEAGUE_STRUCTURE_SCHEMA
+from src.modules.league_structure.arenas.infrastructure.postgres_arena_model import ArenaModel
 
 
 class TeamModel(Base):
@@ -15,4 +18,9 @@ class TeamModel(Base):
     city: Mapped[str] = mapped_column(String, nullable=False)
     state: Mapped[str] = mapped_column(String, nullable=False)
     year_founded: Mapped[int] = mapped_column(Integer, nullable=False) 
+    arena_id: Mapped[int | None] = mapped_column(
+        ForeignKey("league_structure.arenas.id", ondelete="SET NULL")
+    )
+    
+    arena: Mapped["ArenaModel | None"] = relationship("ArenaModel")
     
