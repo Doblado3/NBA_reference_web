@@ -1,7 +1,7 @@
 from nba_api.stats.static import teams as static_teams_info
 
 from src.modules.league_structure.teams.domain.team import Team
-from src.modules.league_structure.teams.utils.data_dictionaries import TEAM_TO_ARENA_ID_MAP
+from data_mappings.data_dictionaries import TEAM_TO_ARENA_ID_MAP
     
 def fetch_static_teams() -> list[Team]:
     static_teams = _build_static_teams()
