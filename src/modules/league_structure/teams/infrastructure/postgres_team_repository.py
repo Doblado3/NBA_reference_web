@@ -39,4 +39,5 @@ class PostgresTeamRepository:
         row.state = team.state
         row.year_founded = team.year_founded
         row.arena_id = team.arena_id
+        row.division_id = team.division_id
         self._session.commit()

@@ -23,6 +23,15 @@ class PostgresDivisionRepository:
         rows = self._session.query(DivisionModel).order_by(DivisionModel.conference, DivisionModel.name).all()
         return [to_domain(row) for row in rows]
     
+    def get_by_name(self, division_name: str) -> Division | None:
+        row = (
+            self._session.query(DivisionModel)
+            .filter(DivisionModel.name == division_name)
+            .one_or_none()
+        )
+    
+        return to_domain(row) if row else None
+        
     def save(self, division: Division) -> None:
         row = self._session.get(DivisionModel, division.id)
         if row is None:

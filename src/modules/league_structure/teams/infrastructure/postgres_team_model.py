@@ -5,6 +5,7 @@ from sqlalchemy import ForeignKey
 from src.app.extensions import Base
 from src.app.constants import LEAGUE_STRUCTURE_SCHEMA
 from src.modules.league_structure.arenas.infrastructure.postgres_arena_model import ArenaModel
+from src.modules.league_structure.divisions.infrastructure.postgres_division_model import DivisionModel
 
 
 class TeamModel(Base):
@@ -18,9 +19,14 @@ class TeamModel(Base):
     city: Mapped[str] = mapped_column(String, nullable=False)
     state: Mapped[str] = mapped_column(String, nullable=False)
     year_founded: Mapped[int] = mapped_column(Integer, nullable=False) 
+    
     arena_id: Mapped[int | None] = mapped_column(
         ForeignKey("league_structure.arenas.id", ondelete="SET NULL")
     )
+    division_id: Mapped[int | None] = mapped_column(
+        ForeignKey("league_structure.divisions.id", ondelete="SET NULL")
+    )
     
     arena: Mapped["ArenaModel | None"] = relationship("ArenaModel")
+    division: Mapped["DivisionModel | None"] = relationship("DivisionModel")
     

@@ -1,6 +1,6 @@
 class Team:
     
-    def __init__(self, id, full_name, abbreviation, nickname, city, state, year_founded, arena_id: int = None):
+    def __init__(self, id, full_name, abbreviation, nickname, city, state, year_founded, arena_id: int = None, division_id: int = None):
         self.id = id
         self.full_name = full_name
         self.abbreviation = abbreviation
@@ -9,6 +9,7 @@ class Team:
         self.state = state
         self.year_founded = year_founded
         self.arena_id = arena_id
+        self.division_id = division_id
         
         
         
