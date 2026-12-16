@@ -28,7 +28,7 @@ class Arena:
         if not isinstance(other_arena, Arena):
             return NotImplemented
         
-        elif not self.id or other_arena.id:
+        elif not self.id or not other_arena.id:
             return False
         
         return self.id == other_arena.id
