@@ -11,7 +11,8 @@ def to_domain(row: "TeamModel") -> Team:
         city=row.city,
         state=row.state, 
         year_founded=row.year_founded, 
-        arena_id=row.arena_id
+        arena_id=row.arena_id,
+        division_id=row.division_id
     )
     
 class PostgresTeamRepository:
@@ -25,6 +26,7 @@ class PostgresTeamRepository:
     def list_all(self) -> list[Team]:
         rows = self._session.query(TeamModel).order_by(TeamModel.full_name).all()
         return [to_domain(row) for row in rows]
+    
     
     def save(self, team: Team) -> None:
         row = self._session.get(TeamModel, team.id)
@@ -41,3 +43,32 @@ class PostgresTeamRepository:
         row.arena_id = team.arena_id
         row.division_id = team.division_id
         self._session.commit()
+        
+    def get_by_ids(self, team_ids: list[int], max_teams: int = 3) -> list[Team]:
+        if not team_ids:
+            return []
+        
+        limited_ids = team_ids[:max_teams]
+        rows = (
+            self._session.query(TeamModel)
+            .filter(TeamModel.id.in_(limited_ids))
+            .all()
+        )
+        
+        return [to_domain(row) for row in rows]
+    
+    def search_by_name(self, user_query: str, limit: int = 10) -> list[Team]:
+        cleaned = user_query.strip()
+        if not cleaned:
+            return []
+        
+        rows = (
+            self._session.query(TeamModel)
+            .filter(TeamModel.full_name.ilike(f"%{cleaned}%"))
+            .order_by(TeamModel.full_name)
+            .limit(limit)
+            .all()
+        )
+        
+        return [to_domain(row) for row in rows]
+        
