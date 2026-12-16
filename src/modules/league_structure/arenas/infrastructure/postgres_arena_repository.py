@@ -28,6 +28,28 @@ class PostgresArenaRepository:
         rows = self._session.query(ArenaModel).order_by(ArenaModel.opened_year).all()
         return [to_domain(row) for row in rows]
     
+    def get_by_ids(self, arenas_ids: list[int]) -> list[Arena]:
+        if not arenas_ids:
+            return []
+        
+        rows = (
+            self._session.query(ArenaModel)
+            .filter(ArenaModel.id.in_(arenas_ids))
+            .all()
+        )
+        
+        return [to_domain(row) for row in rows]
+    
+    def get_by_comercial_name(self, comercial_arena: str) -> Arena | None:
+        
+        row = (
+            self._session.query(ArenaModel)
+            .filter(ArenaModel.comercial_name == comercial_arena)
+            .one_or_none()
+        )
+    
+        return to_domain(row) if row else None
+    
     def save(self, arena: Arena) -> None:
         row = self._session.get(ArenaModel, arena.id)
         if row is None:

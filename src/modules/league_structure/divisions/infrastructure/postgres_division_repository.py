@@ -31,6 +31,18 @@ class PostgresDivisionRepository:
         )
     
         return to_domain(row) if row else None
+    
+    def get_by_ids(self, division_ids: list[int]) -> list[Division]:
+        if not division_ids:
+            return []
+        
+        rows = (
+            self._session.query(DivisionModel)
+            .filter(DivisionModel.id.in_(division_ids))
+            .all()
+        )
+        
+        return [to_domain(row) for row in rows]
         
     def save(self, division: Division) -> None:
         row = self._session.get(DivisionModel, division.id)
