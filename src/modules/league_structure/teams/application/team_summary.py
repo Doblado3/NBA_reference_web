@@ -11,6 +11,7 @@ class TeamSummary:
     city: str
     state: str
     year_founded: int
+    years_history: int | None = None
     arena_id: int | None = None
     division_id: int | None = None
     
@@ -24,6 +25,7 @@ class TeamSummary:
             city=team.city,
             state=team.state,
             year_founded=team.year_founded,
+            years_history=team.get_years_history(),
             arena_id=team.arena_id,
             division_id=team.division_id,
         )

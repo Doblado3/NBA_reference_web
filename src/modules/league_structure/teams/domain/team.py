@@ -1,3 +1,5 @@
+import datetime
+
 class Team:
     
     def __init__(self, id, full_name, abbreviation, nickname, city, state, year_founded, arena_id: int = None, division_id: int = None):
@@ -38,5 +40,11 @@ class Team:
             and self.state == other_team.state
             and self.year_founded == other_team.year_founded
         )
+        
+    def get_years_history(self) -> int | None:
+        if not self.year_founded:
+            return None
+        return datetime.datetime.now().year - self.year_founded
+        
                     
     

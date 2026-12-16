@@ -1,8 +1,10 @@
 from flask import Blueprint, jsonify, request
 from dataclasses import asdict
 
+
 from src.app.extensions import get_db_session
-from modules.league_structure.teams.application.team_summary import TeamSummary
+from src.modules.league_structure.teams.application.team_summary import TeamSummary
+from src.modules.league_structure.teams.application.team_card import TeamCard
 from src.modules.league_structure.teams.infrastructure.postgres_team_repository import PostgresTeamRepository
 
 teams_bp = Blueprint("teams", __name__, url_prefix="/teams")
@@ -43,14 +45,14 @@ def get_selected_teams():
     
     repo = _build_team_repo()
     teams = repo.get_by_ids(team_ids, max_teams=3)
-    summaries = TeamSummary.from_domain_list(teams)
-    return jsonify(_serialize_summaries(summaries))
+    cards = TeamCard.from_domain_list(teams)
+    return jsonify(_serialize_summaries(cards))
 
 
 def _build_team_repo() -> PostgresTeamRepository:
     session = get_db_session()
     return PostgresTeamRepository(session)
 
-def _serialize_summaries(summaries: list[TeamSummary]) -> list[dict]:
-    return [asdict(item) for item in summaries]
+def _serialize_summaries(items: list[object]) -> list[dict]:
+    return [asdict(item) for item in items]
     
