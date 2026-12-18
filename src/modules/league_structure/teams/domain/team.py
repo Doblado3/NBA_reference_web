@@ -28,23 +28,15 @@ class Team:
         
     def __eq__(self, other_team) -> bool:
         if not isinstance(other_team, Team):
-            
             return NotImplemented
+        elif not self.id or not other_team.id:
+            return False
+        return self.id == other_team.id
         
-        return (
-            self.id == other_team.id
-            and self.full_name == other_team.full_name
-            and self.abbreviation == other_team.abbreviation
-            and self.nickname == other_team.nickname
-            and self.city == other_team.city
-            and self.state == other_team.state
-            and self.year_founded == other_team.year_founded
-        )
-        
-    def get_years_history(self) -> int | None:
-        if not self.year_founded:
+    def get_years_history(self, current_year: int) -> int | None:
+        if not self.year_founded or current_year < self.year_founded:
             return None
-        return datetime.datetime.now().year - self.year_founded
+        return current_year - self.year_founded
         
                     
     
