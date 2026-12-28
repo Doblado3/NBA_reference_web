@@ -16,7 +16,7 @@ class TeamSummary:
     division_id: int | None = None
     
     @classmethod
-    def from_domain(cls, team: Team) -> "TeamSummary":
+    def from_domain(cls, team: Team, current_year: int) -> "TeamSummary":
         return cls(
             id=team.id,
             full_name=team.full_name,
@@ -25,7 +25,7 @@ class TeamSummary:
             city=team.city,
             state=team.state,
             year_founded=team.year_founded,
-            years_history=team.get_years_history(),
+            years_history=team.get_years_history(current_year),
             arena_id=team.arena_id,
             division_id=team.division_id,
         )

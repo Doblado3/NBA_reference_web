@@ -1,5 +1,3 @@
-import datetime
-
 class Team:
     
     def __init__(self, id, full_name, abbreviation, nickname, city, state, year_founded, arena_id: int = None, division_id: int = None):
