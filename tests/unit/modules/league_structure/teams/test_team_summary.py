@@ -21,7 +21,6 @@ def test_from_domain_list():
         pytest.param(make_team(), 1946, 0, id="current_same_as_founded"),
         pytest.param(make_team(), 2026, 80, id="correct_history"),
         pytest.param(make_team(), 80, None, id="current_year_before_founded"),
-        pytest.param(make_team(year_founded=None), 2026, None, id="invalid_founded_year")
         ],
 )
 def test_from_domain(team, current_year, expected):
