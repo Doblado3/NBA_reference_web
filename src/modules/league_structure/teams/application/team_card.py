@@ -2,6 +2,10 @@ from dataclasses import dataclass
 
 from src.modules.league_structure.teams.domain.team import Team
 
+@dataclass(frozen=True)
+class DivisionInfo:
+    name: str | None = None
+    conference: str | None = None
 
 @dataclass(frozen=True)
 class TeamCard:
@@ -13,10 +17,7 @@ class TeamCard:
     arena_name: str | None
 
     @classmethod
-    def from_domain(
-        cls,
-        team: Team,
-        *,
+    def from_domain(cls, team: Team, current_year: int,
         division_name: str | None = None,
         conference_name: str | None = None,
         arena_name: str | None = None,
@@ -24,21 +25,21 @@ class TeamCard:
         return cls(
             id=team.id,
             full_name=team.full_name,
-            years_history=team.get_years_history(),
+            years_history=team.get_years_history(current_year=current_year),
             division_name=division_name,
             conference_name=conference_name,
             arena_name=arena_name,
         )
 
     @classmethod
-    def from_domain_list(
-        cls,
-        teams: list[Team],
-        *,
-        arena_names: dict[int, str] | None = None,
-        division_info: dict[int, tuple[str | None, str | None]] | None = None,
+    def from_domain_list(cls, teams: list[Team], current_year: int,
+        arena_id_name: dict[int, str] | None = None,
+        division_info: dict[int, DivisionInfo] | None = None,
     ) -> list["TeamCard"]:
-        arenas = arena_names or {}
+        """
+        Teams with no ID in a mapping get None for those fields.
+        """
+        arenas = arena_id_name or {}
         divisions = division_info or {}
 
         cards: list[TeamCard] = []
@@ -52,9 +53,10 @@ class TeamCard:
             cards.append(
                 cls.from_domain(
                     team,
+                    current_year,
                     division_name=div_name,
                     conference_name=conf_name,
-                    arena_name=a_name,
+                    arena_name=a_name
                 )
             )
         return cards
