@@ -26,7 +26,7 @@ def fetch_arenas_table() -> dict[str, dict]:
     
     wiki_data = {}
     for _, row in current_df.iterrows():
-        name = re.sub(r"\[.*?\]", "", str(row[ARENA])).strip()
+        name = re.sub(r"\[[^\]]*\]", "", str(row[ARENA])).strip()
         cap_raw = re.sub(r"[^\d]", "", str(row[CAPACITY]).split("[")[0])
         opened_raw = re.sub(r"[^\d]", "", str(row[OPENED]).split("[")[0])
     
