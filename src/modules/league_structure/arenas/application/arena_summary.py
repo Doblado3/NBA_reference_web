@@ -1,6 +1,5 @@
 from dataclasses import dataclass
 
-from modules.league_structure.arenas.domain.arena import Arena
 from src.modules.league_structure.arenas.domain.arena import Arena
 
 @dataclass(frozen=True)
