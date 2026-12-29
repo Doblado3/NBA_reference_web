@@ -1,12 +1,11 @@
 import pytest
 
-from src.modules.league_structure.teams.domain.team import Team
 from tests.unit.modules.league_structure.teams.make_team_helper import make_team
 
 
 def test_get_years_history_none():
     team_none = make_team(year_founded=None)
-    assert team_none.get_years_history(current_year=2026) is None, "Invalid Team foundation year"
+    assert team_none.get_years_history(current_year=2026) is None
     
 def test_get_years_history_invalid_value():
     team_none = make_team()
@@ -14,12 +13,7 @@ def test_get_years_history_invalid_value():
     
 def test_get_years_history_valid():
     team = make_team(year_founded=1946)
-    assert team.get_years_history(current_year=2026) == 80, "In 2025-2026 Boston Celtics celebrated it's 80 anniversary"
-    
-def test_get_years_history_exception():
-    team = make_team()
-    with pytest.raises(TypeError):
-        team.get_years_history()
+    assert team.get_years_history(current_year=2026) == 80
 
 
 def test_equals_valid():

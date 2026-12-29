@@ -31,5 +31,5 @@ class TeamSummary:
         )
 
     @classmethod
-    def from_domain_list(cls, teams: list[Team]) -> list["TeamSummary"]:
-        return [cls.from_domain(t) for t in teams]
+    def from_domain_list(cls, teams: list[Team], current_year: int) -> list["TeamSummary"]:
+        return [cls.from_domain(t, current_year) for t in teams]
