@@ -222,4 +222,3 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 app/config.py
-data_mappings/data_dictionaries.py
