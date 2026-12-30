@@ -1,3 +1,4 @@
+from src.modules.league_structure.divisions.domain.division import Division
 from src.modules.league_structure.teams.domain.team import Team
 
 
@@ -15,3 +16,13 @@ def make_team(**overrides) -> Team:
     )
     defaults.update(overrides)   
     return Team(**defaults)
+
+def make_division(**overrides) -> Division:
+    defaults = dict(
+        id=1,
+        name="Atlantic",
+        conference="East",
+        pioneer_figure="Cornelius",
+    )
+    defaults.update(overrides)   
+    return Division(**defaults)
