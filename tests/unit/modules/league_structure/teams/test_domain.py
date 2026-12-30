@@ -1,6 +1,6 @@
 import pytest
 
-from tests.unit.modules.league_structure.teams.make_team_helper import make_team
+from tests.helpers.make_entities_helpers import make_team
 
 @pytest.mark.parametrize(
         ("field", "bad_value", "expected_error_msg"),

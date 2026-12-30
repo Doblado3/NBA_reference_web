@@ -1,4 +1,4 @@
-from tests.unit.modules.league_structure.teams.make_team_helper import make_team
+from tests.helpers.make_entities_helpers import make_team
 from src.modules.league_structure.teams.application.team_card import TeamCard
 
 import pytest
