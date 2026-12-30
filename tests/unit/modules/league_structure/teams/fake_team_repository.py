@@ -1,10 +1,11 @@
 from src.modules.league_structure.teams.domain.team import Team
-from src.modules.league_structure.teams.infrastructure.postgres_team_model import TeamModel
 
+import copy
 
 class FakeTeamRepository:
     def __init__(self, teams: list[Team] | None) -> None:
-        self.teams: dict[int, Team] = {team.id for team in (teams or [])} 
+        self.teams: dict[int, Team] = {team.id:
+                                       team for team in (teams or [])} 
 
     def get_by_id(self, team_id: int) -> Team | None:
             if not team_id:
@@ -12,12 +13,11 @@ class FakeTeamRepository:
             return self.teams[team_id] if team_id in self.teams else None
         
     def list_all(self) -> list[Team]:
-        return [team for team in self.teams]
+        return [team for _, team in self.teams.items()]
     
     
     def save(self, team: Team) -> None:
-        if team.id not in self.teams:
-            self.teams[team.id] = team
+        self.teams[team.id] = copy.deepcopy(team)
         
     def get_by_ids(self, team_ids: list[int], max_teams: int) -> list[Team]:
         if not team_ids or max_teams <= 0:
