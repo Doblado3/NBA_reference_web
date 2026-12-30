@@ -24,6 +24,8 @@ class PostgresDivisionRepository:
         return [to_domain(row) for row in rows]
     
     def get_by_name(self, division_name: str) -> Division | None:
+        if not division_name:
+            return None
         row = (
             self._session.query(DivisionModel)
             .filter(DivisionModel.name == division_name)

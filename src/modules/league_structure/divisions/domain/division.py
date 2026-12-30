@@ -9,7 +9,7 @@ class Division:
     def __repr__(self):
         return(
             f'id={self.id},'
-            f'division={self.name},'
+            f'name={self.name},'
             f'conference={self.conference},'
             f'Pioneer Champ name={self.pioneer_figure}'
         )
