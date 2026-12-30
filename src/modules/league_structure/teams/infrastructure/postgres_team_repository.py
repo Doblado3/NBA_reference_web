@@ -20,6 +20,8 @@ class PostgresTeamRepository:
         self._session = session
         
     def get_by_id(self, team_id: int) -> Team | None:
+        if not team_id:
+            return None
         row = self._session.get(TeamModel, team_id)
         return  to_domain(row) if row else None
     
@@ -44,8 +46,8 @@ class PostgresTeamRepository:
         row.division_id = team.division_id
         self._session.commit()
         
-    def get_by_ids(self, team_ids: list[int], max_teams: int = 3) -> list[Team]:
-        if not team_ids:
+    def get_by_ids(self, team_ids: list[int], max_teams: int) -> list[Team]:
+        if not team_ids or max_teams <= 0:
             return []
         
         limited_ids = team_ids[:max_teams]
@@ -59,7 +61,7 @@ class PostgresTeamRepository:
     
     def search_by_name(self, user_query: str, limit: int = 10) -> list[Team]:
         cleaned = user_query.strip()
-        if not cleaned:
+        if not cleaned or limit < 0:
             return []
         
         rows = (
