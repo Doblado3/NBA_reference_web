@@ -3,12 +3,6 @@ from tests.unit.modules.league_structure.teams.fake_team_repository import FakeT
 from tests.helpers.make_entities_helpers import make_team, make_division
 from src.modules.league_structure.teams.application.sync_teams import SyncTeamsUseCase
 
-team_one = make_team()
-division_one = make_division()
-
-team_two = make_team(id=2, full_name="Test team")
-division_two = make_division(id=2, name="division_2")
-
 divisions_mapper = {
     1: "Atlantic",
     2: "division_2",
@@ -21,19 +15,19 @@ arenas_mapper = {
 }
 
 def _make_get_division_name(mapping: dict[int, str]):
-    def _get_division_name(team_id: int) -> str:
-        return mapping[team_id]
+    def _get_division_name(team_id: int) -> str | None:
+        return mapping.get(team_id)
 
     return _get_division_name
 
-def _make_get_arena_id(arenas_map: dict[str, int]):
-    def _get_arena_id(team_name:str) -> int | None:
-        if not team_name:
-            return None
-        return arenas_map.get(team_name)
-    return _get_arena_id
 
 def test_two_teams_correctly_saved():
+
+    team_one = make_team()
+    team_two = make_team(id=2, full_name="Test team")
+
+    division_one = make_division()
+    division_two = make_division(id=2, name="division_2")
 
     team_repo = FakeTeamRepository(None)
     division_repo = FakeDivisionRepository([division_one, division_two])
@@ -41,15 +35,15 @@ def test_two_teams_correctly_saved():
                                 fetch_teams=lambda: [team_one, team_two], 
                                 division_repo=division_repo, 
                                 get_division_name=_make_get_division_name(divisions_mapper), 
-                                get_arena_id=_make_get_arena_id(arenas_mapper))
+                                get_arena_id=arenas_mapper.get)
     
     saved_count = use_case.execute()
 
     assert saved_count == 2
-    assert team_repo.get_by_id(1).arena_id is not None
-    assert team_repo.get_by_id(1).division_id is not None
-    assert team_repo.get_by_id(2).division_id is not None
-    assert team_repo.get_by_id(2).arena_id is not None
+    assert team_repo.get_by_id(1).arena_id == 1
+    assert team_repo.get_by_id(1).division_id == 1
+    assert team_repo.get_by_id(2).division_id == 2
+    assert team_repo.get_by_id(2).arena_id == 2
 
 def test_team_no_arena_receives_none():
     division_three = make_division(id=3, name="division_3")
@@ -63,7 +57,7 @@ def test_team_no_arena_receives_none():
         fetch_teams=lambda: [team_three],
         division_repo=division_repo,
         get_division_name=_make_get_division_name(divisions_mapper),
-        get_arena_id=_make_get_arena_id(arenas_mapper),
+        get_arena_id=arenas_mapper.get,
     )
 
     saved_count = use_case.execute()
@@ -76,7 +70,7 @@ def test_team_no_arena_receives_none():
 
 
 def test_team_no_division_leaves_division_id_unchanged():
-    team_three = make_team(id=3, full_name="San Antonio Testers", division_id=None, arena_id=None)
+    team_three = make_team(id=3, full_name="San Antonio Testers", division_id=5, arena_id=None)
 
     team_repo = FakeTeamRepository([])
     division_repo = FakeDivisionRepository([])  
@@ -86,7 +80,7 @@ def test_team_no_division_leaves_division_id_unchanged():
         fetch_teams=lambda: [team_three],
         division_repo=division_repo,
         get_division_name=_make_get_division_name(divisions_mapper),
-        get_arena_id=_make_get_arena_id(arenas_mapper),
+        get_arena_id=arenas_mapper.get,
     )
 
     saved_count = use_case.execute()
@@ -94,7 +88,7 @@ def test_team_no_division_leaves_division_id_unchanged():
     assert saved_count == 1
     saved_three = team_repo.get_by_id(3)
     assert saved_three is not None
-    assert saved_three.division_id is None
+    assert saved_three.division_id == 5
 
 
 
